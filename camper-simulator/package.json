@@ -1,0 +1,1 @@
+{"type":"module","scripts":{"start":"node src/main.js"},"dependencies":{"aedes":"latest","express":"latest","mqtt":"latest","ws":"latest"}}
