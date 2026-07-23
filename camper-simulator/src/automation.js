@@ -1,0 +1,1 @@
+export class Automation{constructor(sim){this.sim=sim}tick(){const s=this.sim;if(s.sensors.doorOpen&&s.sensors.night)s.lights.set('main',{on:true,brightness:30,zone:'zone1'});if(s.sensors.temperatures.interior>30)s.climate.set({on:true,speed:65,direction:'outside'});if(s.water.fresh<10)s.log('ALERT fresh water below 10%')}}
