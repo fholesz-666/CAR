@@ -1,0 +1,19 @@
+Install these libraries via Arduino IDE Library Manager:
+
+- ArduinoJson by Benoit Blanchon
+- PubSubClient by Nick O'Leary
+- Adafruit NeoPixel by Adafruit
+- OneWire by Paul Stoffregen
+- DallasTemperature by Miles Burton
+- Adafruit MPU6050 by Adafruit
+- Adafruit INA228 Library by Adafruit
+- Adafruit Unified Sensor by Adafruit (dependency for sensor libraries)
+
+Built into the ESP32 Arduino core / Arduino IDE board package:
+
+- WiFi
+- WebServer
+- ArduinoOTA
+- Preferences
+- Wire
+- esp_task_wdt
