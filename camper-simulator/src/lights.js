@@ -1,1 +1,0 @@
-export class Lights{constructor(){this.items={main:{on:false,brightness:60,color:'#ffd29a',effect:'solid'},kitchen:{on:false,brightness:45},bed:{on:false,brightness:20},outside:{on:false,brightness:80}}}set(id,p){this.items[id]={...this.items[id],...p,on:p.on??true}}state(){return this.items}load(){return Object.values(this.items).reduce((s,l)=>s+(l.on?l.brightness*.5:0),0)}}

@@ -1,1 +1,0 @@
-export class Sensors{constructor(){this.temperatures={interior:22.6,outside:18.1,fridge:4.2,technical:28.8};this.doorOpen=false;this.smokeAlarm=false;this.pitch=2;this.roll=1;this.night=false;this.lux=18}state(){return{temperatures:this.temperatures,doorOpen:this.doorOpen,smokeAlarm:this.smokeAlarm,pitch:this.pitch,roll:this.roll,lux:this.night?4:this.lux,night:this.night}}}

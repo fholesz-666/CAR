@@ -1,1 +1,0 @@
-export class Climate{constructor(){this.on=false;this.speed=0;this.direction='off'}set(p){Object.assign(this,p);if(this.speed>0)this.on=true;if(!this.on){this.speed=0;this.direction='off'}}state(){return{on:this.on,speed:this.speed,direction:this.direction}}load(){return this.on?this.speed*.8:0}}
