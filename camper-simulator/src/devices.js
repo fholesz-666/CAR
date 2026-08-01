@@ -1,0 +1,1 @@
+export class Devices{constructor(){this.items={pump:{on:false,watts:45},boiler:{on:false,watts:180},wasteHeat:{on:false,watts:65},inverter:{on:true,watts:12}}}set(id,on){this.items[id].on=on}state(){return this.items}load(){return Object.values(this.items).reduce((s,d)=>s+(d.on?d.watts:0),0)}}

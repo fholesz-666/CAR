@@ -1,0 +1,23 @@
+import express from 'express';
+import {Simulator} from './simulator.js';
+import {startMqtt} from './mqtt-broker.js';
+
+const sim = new Simulator();
+startMqtt(sim);
+const app = express();
+app.use(express.json());
+app.use(express.static(new URL('../public', import.meta.url).pathname));
+app.get('/api/status', (req, res) => res.json(sim.status()));
+app.get('/api/state', (req, res) => res.json(sim.status()));
+app.get('/api/config', (req, res) => res.json(sim.config));
+app.post('/api/config', (req, res) => { sim.updateConfig(req.body); res.json({ ok: true, restartRequiredForPins: false, config: sim.config }); });
+app.get('/api/logs', (req, res) => res.json({ logs: sim.logs }));
+app.post('/api/scenario/:name', (req, res) => { sim.applyScenario(req.params.name); res.json(sim.status()); });
+app.post('/api/door', (req, res) => { sim.sensors.doorOpen = !!req.body.open; sim.log('door ' + sim.sensors.doorOpen); res.json(sim.status()); });
+app.post('/api/night', (req, res) => { sim.sensors.night = !!req.body.night; res.json(sim.status()); });
+app.post('/api/solar', (req, res) => { sim.battery.solar = +req.body.value; res.json(sim.status()); });
+app.post('/api/water/:tank', (req, res) => { sim.water.change(req.params.tank, +req.body.delta); res.json(sim.status()); });
+app.post('/api/sensor', (req, res) => { Object.assign(sim.sensors.temperatures, req.body.temperatures || {}); if ('smokeAlarm' in req.body) sim.sensors.smokeAlarm = req.body.smokeAlarm; res.json(sim.status()); });
+app.post('/api/light/main', (req, res) => { sim.lights.set('main', req.body); res.json(sim.status()); });
+app.post('/api/fan', (req, res) => { sim.climate.set(req.body); res.json(sim.status()); });
+app.listen(8080, () => console.log('Simulator UI http://localhost:8080 MQTT 1883 WS 9001'));

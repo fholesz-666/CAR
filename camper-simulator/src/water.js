@@ -1,0 +1,1 @@
+export class Water{constructor(){this.fresh=68;this.waste=24}state(){return{fresh:{percent:this.fresh,liters:Math.round(this.fresh*1.2)},waste:{percent:this.waste,liters:Math.round(this.waste*.8)}}}change(k,d){this[k]=Math.max(0,Math.min(100,this[k]+d))}}
